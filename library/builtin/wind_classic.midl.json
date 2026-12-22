@@ -320,6 +320,32 @@
               2
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "row",
+            "children": [
+              {
+                "element": "rose"
+              },
+              {
+                "flow": "col",
+                "children": [
+                  {
+                    "element": "tws"
+                  },
+                  {
+                    "element": "sog"
+                  }
+                ]
+              }
+            ],
+            "weights": [
+              3,
+              2
+            ]
+          }
         }
       ]
     }

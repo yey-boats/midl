@@ -228,6 +228,33 @@
               }
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "rows": 2,
+            "cols": 3,
+            "cells": [
+              {
+                "element": "ip"
+              },
+              {
+                "element": "ssid"
+              },
+              {
+                "element": "rssi"
+              },
+              {
+                "element": "sk"
+              },
+              {
+                "element": "uptime"
+              },
+              {
+                "element": "version"
+              }
+            ]
+          }
         }
       ]
     }

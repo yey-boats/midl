@@ -28,7 +28,7 @@ describe("standard layout library", () => {
     .sort();
 
   it("checks every generated device class", () => {
-    expect(classes).toEqual(["landscape-1024x600", "landscape-800x480", "round-360", "square-480"]);
+    expect(classes).toEqual(["landscape-1024x600", "landscape-400x300", "landscape-800x480", "round-360", "square-480"]);
   });
 
   for (const f of files) {

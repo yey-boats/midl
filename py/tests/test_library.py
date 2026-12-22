@@ -26,7 +26,7 @@ CLASSES = sorted(
 
 
 def test_all_classes_checked():
-    assert CLASSES == ["landscape-1024x600", "landscape-800x480", "round-360", "square-480"]
+    assert CLASSES == ["landscape-1024x600", "landscape-400x300", "landscape-800x480", "round-360", "square-480"]
     assert len(LAYOUTS) >= 6
 
 

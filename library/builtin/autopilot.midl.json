@@ -199,6 +199,38 @@
               1
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "element": "ap"
+              },
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "m10"
+                  },
+                  {
+                    "element": "m1"
+                  },
+                  {
+                    "element": "p1"
+                  },
+                  {
+                    "element": "p10"
+                  }
+                ]
+              }
+            ],
+            "weights": [
+              4,
+              1
+            ]
+          }
         }
       ]
     }
