@@ -26,6 +26,9 @@ device. Deleting the override brings the built-in back.
   - `dashboard`, `wind`, `wind_classic`, `wind_steer`, `nav`, `depth`,
     `steering`, `route`, `autopilot`, `trip`, `status`: `square-480`,
     `landscape-800x480`, `landscape-1024x600`;
+  - the same minus `autopilot` and `wind_steer`: `landscape-400x300`. That
+    class is a button-only e-paper (no touch, about 16 s per refresh), so
+    screens whose purpose is course-adjust buttons do not ship on it;
   - `ap_hud`, `knob_compass`, `knob_wind`, `knob_big` (knob views):
     `round-360`.
 - The base `layout` is a copy of the first variant's layout.
