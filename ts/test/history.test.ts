@@ -62,7 +62,7 @@ describe("validation", () => {
     expect(satisfies(doc({ type: "trend", history: { window: "2h" } }), tight, "square-480")).toHaveLength(1);
   });
   test("generated manifests carry the history capability and validate", () => {
-    for (const cls of ["square-480", "landscape-800x480", "landscape-1024x600", "round-360"]) {
+    for (const cls of ["square-480", "landscape-800x480", "landscape-1024x600", "round-360", "landscape-400x300"]) {
       const m = manifest(cls);
       expect(validateManifestStructure(m)).toEqual([]);
       expect(m.history).toMatchObject({ maxWindowS: 86400, windows: ["10m", "30m", "1h", "6h", "24h"], backfill: true });

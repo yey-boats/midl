@@ -13,7 +13,7 @@ const genDir = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "schema
 const load = (cls: string): Manifest =>
   JSON.parse(readFileSync(join(genDir, `yb-midl-capabilities.${cls}.json`), "utf8"));
 
-const CLASSES = ["square-480", "landscape-800x480", "landscape-1024x600", "round-360"];
+const CLASSES = ["square-480", "landscape-800x480", "landscape-1024x600", "round-360", "landscape-400x300"];
 
 test.each(CLASSES)("generated manifest %s is structurally valid", (cls) => {
   expect(validateManifestStructure(load(cls))).toEqual([]);
@@ -30,6 +30,11 @@ test("square-480 advertises the 11 element types and correct limits", () => {
   expect(c.maxTiles).toBe(9);
   expect(c.maxDepth).toBe(3);
   expect(m.midl).toMatch(/^\d+\.\d+\.\d+$/);
+});
+
+test("landscape-400x300 advertises the small-landscape budget", () => {
+  const c = load("landscape-400x300").classes.find((x) => x.id === "landscape-400x300")!;
+  expect([c.width, c.height, c.maxTiles, c.maxDepth]).toEqual([400, 300, 6, 3]);
 });
 
 test("round-360 advertises a constrained tile budget", () => {

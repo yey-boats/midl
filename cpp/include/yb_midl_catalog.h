@@ -131,6 +131,10 @@ inline constexpr ResClass CLASSES[] = {
     // square/landscape panel of similar diagonal, so tile budget and nesting
     // depth are constrained well below square-480 (2x2 grid, max 4 tiles).
     {"round-360", 360, 360, 2, 2, 4, 2, 90, 2},
+    // Small landscape (4.2" 400x300, e.g. the ZECTRIX NOTE4C four-colour
+    // e-paper). Half the 800x480 area: at most 3 columns x 2 rows, rows of
+    // three only at full height, nesting depth 3 (a column of rows).
+    {"landscape-400x300", 400, 300, 3, 2, 6, 3, 100, 2},
 };
 inline constexpr size_t CLASS_COUNT = sizeof(CLASSES) / sizeof(CLASSES[0]);
 

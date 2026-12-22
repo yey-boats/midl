@@ -560,6 +560,10 @@
     "ok": true,
     "paths": []
   },
+  "library-anchor-watch-landscape-400x300": {
+    "ok": true,
+    "paths": []
+  },
   "library-electrical-square-480": {
     "ok": true,
     "paths": []
@@ -573,6 +577,10 @@
     "paths": []
   },
   "library-electrical-round-360": {
+    "ok": true,
+    "paths": []
+  },
+  "library-electrical-landscape-400x300": {
     "ok": true,
     "paths": []
   },
@@ -592,6 +600,10 @@
     "ok": true,
     "paths": []
   },
+  "library-engine-systems-landscape-400x300": {
+    "ok": true,
+    "paths": []
+  },
   "library-navigation-square-480": {
     "ok": true,
     "paths": []
@@ -605,6 +617,10 @@
     "paths": []
   },
   "library-navigation-round-360": {
+    "ok": true,
+    "paths": []
+  },
+  "library-navigation-landscape-400x300": {
     "ok": true,
     "paths": []
   },
@@ -624,6 +640,10 @@
     "ok": true,
     "paths": []
   },
+  "library-racing-vmg-landscape-400x300": {
+    "ok": true,
+    "paths": []
+  },
   "library-wind-steering-square-480": {
     "ok": true,
     "paths": []
@@ -637,6 +657,10 @@
     "paths": []
   },
   "library-wind-steering-round-360": {
+    "ok": true,
+    "paths": []
+  },
+  "library-wind-steering-landscape-400x300": {
     "ok": true,
     "paths": []
   },

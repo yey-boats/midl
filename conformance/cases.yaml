@@ -1203,6 +1203,10 @@ cases:
     targetClass: round-360
     docFile: library/anchor-watch.midl.yaml
 
+  - name: library-anchor-watch-landscape-400x300
+    targetClass: landscape-400x300
+    docFile: library/anchor-watch.midl.yaml
+
   - name: library-electrical-square-480
     targetClass: square-480
     docFile: library/electrical.midl.yaml
@@ -1217,6 +1221,10 @@ cases:
 
   - name: library-electrical-round-360
     targetClass: round-360
+    docFile: library/electrical.midl.yaml
+
+  - name: library-electrical-landscape-400x300
+    targetClass: landscape-400x300
     docFile: library/electrical.midl.yaml
 
   - name: library-engine-systems-square-480
@@ -1235,6 +1243,10 @@ cases:
     targetClass: round-360
     docFile: library/engine-systems.midl.yaml
 
+  - name: library-engine-systems-landscape-400x300
+    targetClass: landscape-400x300
+    docFile: library/engine-systems.midl.yaml
+
   - name: library-navigation-square-480
     targetClass: square-480
     docFile: library/navigation.midl.yaml
@@ -1249,6 +1261,10 @@ cases:
 
   - name: library-navigation-round-360
     targetClass: round-360
+    docFile: library/navigation.midl.yaml
+
+  - name: library-navigation-landscape-400x300
+    targetClass: landscape-400x300
     docFile: library/navigation.midl.yaml
 
   - name: library-racing-vmg-square-480
@@ -1267,6 +1283,10 @@ cases:
     targetClass: round-360
     docFile: library/racing-vmg.midl.yaml
 
+  - name: library-racing-vmg-landscape-400x300
+    targetClass: landscape-400x300
+    docFile: library/racing-vmg.midl.yaml
+
   - name: library-wind-steering-square-480
     targetClass: square-480
     docFile: library/wind-steering.midl.yaml
@@ -1281,6 +1301,10 @@ cases:
 
   - name: library-wind-steering-round-360
     targetClass: round-360
+    docFile: library/wind-steering.midl.yaml
+
+  - name: library-wind-steering-landscape-400x300
+    targetClass: landscape-400x300
     docFile: library/wind-steering.midl.yaml
 
   # TS unit-test fixtures (ts/test/fixtures).

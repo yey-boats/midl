@@ -220,6 +220,39 @@
               1
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "depth"
+                  },
+                  {
+                    "element": "hist"
+                  }
+                ]
+              },
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "temp"
+                  },
+                  {
+                    "element": "sog"
+                  },
+                  {
+                    "element": "twa"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     }

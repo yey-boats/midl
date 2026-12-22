@@ -241,6 +241,38 @@
               1
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "element": "steer"
+              },
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "m1"
+                  },
+                  {
+                    "element": "p1"
+                  },
+                  {
+                    "element": "tack"
+                  },
+                  {
+                    "element": "gybe"
+                  }
+                ]
+              }
+            ],
+            "weights": [
+              3,
+              1
+            ]
+          }
         }
       ]
     }

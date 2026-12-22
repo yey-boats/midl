@@ -126,7 +126,7 @@ type LeftTab = "elements" | "data" | "layout";
 type MobileSheet = "elements" | "data" | "layout" | "inspector" | null;
 
 // Supported class values for the class-switch dropdown
-const SUPPORTED_CLASSES = ["square-480", "landscape-800x480", "landscape-1024x600", "round-360"];
+const SUPPORTED_CLASSES = ["square-480", "landscape-800x480", "landscape-1024x600", "round-360", "landscape-400x300"];
 
 // ── Blank model factory ────────────────────────────────────────────────────────
 

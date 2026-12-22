@@ -229,6 +229,39 @@
               }
             ]
           }
+        },
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "dtw"
+                  },
+                  {
+                    "element": "btw"
+                  },
+                  {
+                    "element": "cts"
+                  }
+                ]
+              },
+              {
+                "flow": "row",
+                "children": [
+                  {
+                    "element": "xte"
+                  },
+                  {
+                    "element": "vmg"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     }
