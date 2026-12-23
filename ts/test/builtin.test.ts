@@ -26,6 +26,11 @@ const RECT_IDS = [
   "steering", "route", "autopilot", "trip", "status",
 ];
 const KNOB_IDS = ["ap_hud", "knob_compass", "knob_wind", "knob_big"];
+// The button-only e-paper class (about one refresh per two minutes) gets slow
+// trend screens instead of the dial and compass screens.
+const EPAPER_CLASSES = ["landscape-400x300"];
+const EPAPER_IDS = ["wind_true_trend", "wind_app_trend", "speed_course_trend", "depth_trend", "vmg_trend"];
+const EPAPER_SHARED = ["trip", "status"];
 // Record id rule from the device contract.
 const RECORD_ID = /^[a-z0-9_-]{1,32}$/;
 
@@ -38,7 +43,7 @@ const declared = (f: string) => [...new Set(docOf(f).screens.flatMap((s) => (s.v
 
 describe("built-in screen records", () => {
   it("has exactly the required built-in ids", () => {
-    expect(files.map(idOf).sort()).toEqual([...RECT_IDS, ...KNOB_IDS].sort());
+    expect(files.map(idOf).sort()).toEqual([...RECT_IDS, ...KNOB_IDS, ...EPAPER_IDS].sort());
   });
 
   it("screen ids are unique across all builtins", () => {
@@ -59,8 +64,11 @@ describe("built-in screen records", () => {
     });
 
     it(`${f}: covers the classes the firmware ships for it`, () => {
-      const need = RECT_IDS.includes(id) ? RECT_CLASSES : KNOB_CLASSES;
+      const need = RECT_IDS.includes(id) ? RECT_CLASSES : EPAPER_IDS.includes(id) ? EPAPER_CLASSES : KNOB_CLASSES;
       expect(declared(f)).toEqual(expect.arrayContaining(need));
+      // landscape-400x300 ships exactly the e-paper set.
+      const onEpaper = declared(f).includes("landscape-400x300");
+      expect(onEpaper).toBe(EPAPER_IDS.includes(id) || EPAPER_SHARED.includes(id));
     });
 
     for (const cls of declared(f)) {

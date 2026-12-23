@@ -56,12 +56,6 @@
           "layout": {
             "element": "rose"
           }
-        },
-        {
-          "class": "landscape-400x300",
-          "layout": {
-            "element": "rose"
-          }
         }
       ]
     }

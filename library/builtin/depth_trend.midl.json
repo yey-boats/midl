@@ -1,0 +1,52 @@
+{
+  "midl": "1.0.0",
+  "meta": {
+    "title": "Depth trend",
+    "description": "Depth below keel now and over the last 30 minutes.",
+    "useCase": "Approaches and anchoring: is it shoaling or deepening.",
+    "agentNotes": "E-paper only (landscape-400x300): every value is a slow trend or a slowly changing number, suited to a panel that refreshes about every two minutes. Directions use agg last: bucket averages of angles would be wrong across north.",
+    "tags": [
+      "builtin"
+    ]
+  },
+  "screens": [
+    {
+      "id": "depth_trend",
+      "title": "Depth trend",
+      "elements": {
+        "depth": {
+          "type": "trend",
+          "name": "DEPTH 30m",
+          "bindings": {
+            "value": {
+              "kind": "signalk",
+              "path": "environment.depth.belowKeel"
+            }
+          },
+          "format": {
+            "unit": "m",
+            "decimals": 1
+          },
+          "history": {
+            "window": "30m",
+            "agg": "avg"
+          },
+          "style": {
+            "color": "fg"
+          }
+        }
+      },
+      "layout": {
+        "element": "depth"
+      },
+      "variants": [
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "element": "depth"
+          }
+        }
+      ]
+    }
+  ]
+}
