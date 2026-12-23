@@ -223,13 +223,13 @@ describe("record store (editor adapter)", () => {
     const s = store("dashboard");
     const got = await s.get("dashboard");
     const model = parseMidl(got.doc);
-    expect(model.variants.map((v) => v.class)).toEqual(["landscape-800x480", "landscape-1024x600", "landscape-400x300"]);
+    expect(model.variants.map((v) => v.class)).toEqual(["landscape-800x480", "landscape-1024x600"]);
     expect(model.layout).toEqual(builtin("dashboard").screens[0].variants[0].layout);
     model.layout = { rows: 1, cols: 1, cells: [{ element: "sog" }] };
     await s.save({ id: "dashboard", source: serializeMidl(model, "yaml"), name: model.title, targetClass: "square-480", expectedRevision: got.metadata.revision });
     const put = dev.calls.find((c) => c.method === "PUT")!;
     const scr = (put.body as { doc: { screens: Array<{ layout: unknown; variants: Array<{ class: string; layout: unknown }> }> } }).doc.screens[0];
-    expect(scr.variants.map((v) => v.class)).toEqual(["square-480", "landscape-800x480", "landscape-1024x600", "landscape-400x300"]);
+    expect(scr.variants.map((v) => v.class)).toEqual(["square-480", "landscape-800x480", "landscape-1024x600"]);
     expect(scr.variants[0].layout).toEqual({ rows: 1, cols: 1, cells: [{ element: "sog" }] });
     expect(scr.layout).toEqual({ rows: 1, cols: 1, cells: [{ element: "sog" }] });
   });

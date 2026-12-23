@@ -1,0 +1,90 @@
+{
+  "midl": "1.0.0",
+  "meta": {
+    "title": "True wind",
+    "description": "True wind direction and angle over the last 30 minutes.",
+    "useCase": "Watching wind shifts: is it veering or backing, are we lifted or headed.",
+    "agentNotes": "E-paper only (landscape-400x300): every value is a slow trend or a slowly changing number, suited to a panel that refreshes about every two minutes. Directions use agg last: bucket averages of angles would be wrong across north.",
+    "tags": [
+      "builtin"
+    ]
+  },
+  "screens": [
+    {
+      "id": "wind_true_trend",
+      "title": "True wind",
+      "elements": {
+        "twd": {
+          "type": "trend",
+          "name": "TWD 30m",
+          "bindings": {
+            "value": {
+              "kind": "signalk",
+              "path": "environment.wind.directionTrue"
+            }
+          },
+          "format": {
+            "unit": "deg",
+            "decimals": 0
+          },
+          "history": {
+            "window": "30m",
+            "agg": "last"
+          },
+          "style": {
+            "color": "fg"
+          }
+        },
+        "twa": {
+          "type": "trend",
+          "name": "TWA 30m",
+          "bindings": {
+            "value": {
+              "kind": "signalk",
+              "path": "environment.wind.angleTrueWater"
+            }
+          },
+          "format": {
+            "unit": "deg",
+            "decimals": 0,
+            "side": true
+          },
+          "history": {
+            "window": "30m",
+            "agg": "last"
+          },
+          "style": {
+            "color": "fg"
+          }
+        }
+      },
+      "layout": {
+        "flow": "col",
+        "children": [
+          {
+            "element": "twd"
+          },
+          {
+            "element": "twa"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "element": "twd"
+              },
+              {
+                "element": "twa"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

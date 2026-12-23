@@ -1,0 +1,89 @@
+{
+  "midl": "1.0.0",
+  "meta": {
+    "title": "Speed and course",
+    "description": "Speed and course over ground over the last 30 minutes.",
+    "useCase": "Passage making: boat speed and the course actually sailed.",
+    "agentNotes": "E-paper only (landscape-400x300): every value is a slow trend or a slowly changing number, suited to a panel that refreshes about every two minutes. Directions use agg last: bucket averages of angles would be wrong across north.",
+    "tags": [
+      "builtin"
+    ]
+  },
+  "screens": [
+    {
+      "id": "speed_course_trend",
+      "title": "Speed and course",
+      "elements": {
+        "sog": {
+          "type": "trend",
+          "name": "SOG 30m",
+          "bindings": {
+            "value": {
+              "kind": "signalk",
+              "path": "navigation.speedOverGround"
+            }
+          },
+          "format": {
+            "unit": "kn",
+            "decimals": 1
+          },
+          "history": {
+            "window": "30m",
+            "agg": "avg"
+          },
+          "style": {
+            "color": "fg"
+          }
+        },
+        "cog": {
+          "type": "trend",
+          "name": "COG 30m",
+          "bindings": {
+            "value": {
+              "kind": "signalk",
+              "path": "navigation.courseOverGroundTrue"
+            }
+          },
+          "format": {
+            "unit": "deg",
+            "decimals": 0
+          },
+          "history": {
+            "window": "30m",
+            "agg": "last"
+          },
+          "style": {
+            "color": "fg"
+          }
+        }
+      },
+      "layout": {
+        "flow": "col",
+        "children": [
+          {
+            "element": "sog"
+          },
+          {
+            "element": "cog"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "class": "landscape-400x300",
+          "layout": {
+            "flow": "col",
+            "children": [
+              {
+                "element": "sog"
+              },
+              {
+                "element": "cog"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

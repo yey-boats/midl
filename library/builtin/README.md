@@ -26,9 +26,13 @@ device. Deleting the override brings the built-in back.
   - `dashboard`, `wind`, `wind_classic`, `wind_steer`, `nav`, `depth`,
     `steering`, `route`, `autopilot`, `trip`, `status`: `square-480`,
     `landscape-800x480`, `landscape-1024x600`;
-  - the same minus `autopilot` and `wind_steer`: `landscape-400x300`. That
-    class is a button-only e-paper (no touch, about 16 s per refresh), so
-    screens whose purpose is course-adjust buttons do not ship on it;
+  - `landscape-400x300` is a button-only e-paper (no touch, about 16 s per
+    refresh, a glance about every two minutes). It ships slow screens only:
+    `wind_true_trend`, `wind_app_trend`, `speed_course_trend`, `depth_trend`,
+    `vmg_trend` (30 or 15 minute trends, that class only) plus `trip` and
+    `status` (no uptime or RSSI tiles). Dials, compasses and button rows
+    redraw most of the panel on every update, so they stay off it.
+    Direction trends use `agg: last`: averaging angles across north is wrong;
   - `ap_hud`, `knob_compass`, `knob_wind`, `knob_big` (knob views):
     `round-360`.
 - The base `layout` is a copy of the first variant's layout.

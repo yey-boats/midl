@@ -311,27 +311,6 @@
               1
             ]
           }
-        },
-        {
-          "class": "landscape-400x300",
-          "layout": {
-            "rows": 2,
-            "cols": 2,
-            "cells": [
-              {
-                "element": "hdg"
-              },
-              {
-                "element": "xte"
-              },
-              {
-                "element": "vmg"
-              },
-              {
-                "element": "rudder"
-              }
-            ]
-          }
         }
       ]
     }
