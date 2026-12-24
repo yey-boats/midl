@@ -74,6 +74,22 @@ describe("HistorySeries", () => {
     expect(at("last")).toBe(6);
   });
 
+  test("a backward clock jump drops the buckets now in the future", () => {
+    const cfg = { windowS: 600, agg: "avg" as const, points: 120 }; // step 5 s
+    // on read: the clock went back a minute, then caught up again
+    const read = new HistorySeries(cfg);
+    read.add(1_000_000, 1);
+    read.add(1_060_000, 9);
+    expect(read.values(1_000_000)[119]).toBe(1);
+    expect(read.values(1_060_000)).not.toContain(9);
+    // on write: the first sample after the jump prunes too
+    const write = new HistorySeries(cfg);
+    write.add(1_060_000, 9);
+    write.add(1_000_000, 1);
+    expect(write.values(1_060_000)).not.toContain(9);
+    expect(write.values(1_060_000)[107]).toBe(1);
+  });
+
   test("backfill fills empty buckets only; live samples win", () => {
     const s = new HistorySeries({ windowS: 600, agg: "avg", points: 120 });
     s.add(100_000, 7);
