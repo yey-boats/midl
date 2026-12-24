@@ -32,7 +32,8 @@ export class HistorySeries {
   private index(t: number): number { return Math.floor(t / this.stepMs); }
   private prune(newest: number): void {
     const oldest = newest - this.cfg.points + 1;
-    for (const k of this.buckets.keys()) if (k < oldest) this.buckets.delete(k);
+    // k > newest: the clock went back, those slots are now in the future
+    for (const k of this.buckets.keys()) if (k < oldest || k > newest) this.buckets.delete(k);
   }
   /** Fold a live sample into the bucket of time `t`. */
   add(t: number, v: number): void {
