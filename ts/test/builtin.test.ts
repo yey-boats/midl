@@ -46,6 +46,14 @@ describe("built-in screen records", () => {
     expect(files.map(idOf).sort()).toEqual([...RECT_IDS, ...KNOB_IDS, ...EPAPER_IDS].sort());
   });
 
+  // Signal K 2.x course-provider publishes waypoint VMG under this path only;
+  // nothing publishes navigation.courseRhumbline.velocityMadeGood.
+  it("waypoint VMG binds the published performance path", () => {
+    for (const f of files) expect(text(f), f).not.toContain("navigation.courseRhumbline.velocityMadeGood");
+    for (const id of ["route", "steering", "vmg_trend"])
+      expect(text(`${id}.midl.json`), id).toContain("\"performance.velocityMadeGoodToWaypoint\"");
+  });
+
   it("screen ids are unique across all builtins", () => {
     const ids = files.flatMap((f) => docOf(f).screens.map((s) => s.id));
     expect(new Set(ids).size).toBe(ids.length);
