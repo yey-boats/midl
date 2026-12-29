@@ -88,7 +88,7 @@
           "bindings": {
             "value": {
               "kind": "signalk",
-              "path": "navigation.courseRhumbline.velocityMadeGood"
+              "path": "performance.velocityMadeGoodToWaypoint"
             }
           },
           "format": {
